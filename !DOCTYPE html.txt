@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Summer TV - Early 2000s Nostalgia</title>
+    <style>
+        /*
+         * 1. GLOBAL STYLES & RETRO FONT
+         */
+        @import url('https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Chivo+Mono:wght@700&display=swap');
+        
+        :root {
+            /* Early 2000s Summer Palette */
+            --color-sky-blue: #87CEEB;
+            --color-peach-orange: #FFDAB9;
+            --color-lemon-yellow: #FFFACD;
+            --color-bubblegum-pink: #FFC0CB;
+            --color-navy: #191970;
+            --color-deep-purple: #4B0082;
+
+            --color-tv-casing: #444;
+            --color-screen-glow: #aaffaa;
+        }
+
+        body {
+            font-family: 'Luckiest Guy', sans-serif; /* For bold, playful titles */
+            background: linear-gradient(180deg, var(--color-sky-blue) 0%, var(--color-peach-orange) 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden; /* Prevent scrollbar for the background scene */
+            color: var(--color-navy);
+            position: relative;
+        }
+
+        /* Golden Summer Afternoon Lighting Effect */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 165, 0, 0.1); /* Soft orange/golden overlay */
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Faint Dust Particle Effect (subtle animation) */
+        .dust-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.1;
+            z-index: 1;
+            background-image: radial-gradient(white 1px, transparent 1px), radial-gradient(white 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: dust-float 30s linear infinite;
+        }
+
+        @keyframes dust-float {
+            from { background-position: 0 0; }
+            to { background-position: 100% 100%; }
+        }
+
+        /*
+         * 2. LIVING ROOM SCENE (Background Details)
+         */
+        .scene {
+            position: relative;
+            display: flex;
+            gap: 40px;
+            z-index: 10; /* Above dust and lighting */
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.2); /* Soft, subtle background structure */
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* Subtle Shadow of a Plant/Curtain (Simulated Sun coming through window) */
+        .scene::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 40%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.1);
+            mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M0 0h100v100H0z' fill='black'/%3E%3Cpath d='M20 0l30 100h-30l-30-100zM50 0l30 100h-30l-30-100z' fill='white'/%3E%3C/svg%3E");
+            mask-size: cover;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+        
+        /*
+         * 3. RETRO TV CHANNEL GUIDE (Sidebar)
+         */
+        .channel-guide {
+            width: 250px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.75); /* Slightly translucent */
+            backdrop-filter: blur(5px);
+            border-radius: 15px;
+            border: 5px solid var(--color-deep-purple);
+            box-shadow: 0 0 15px rgba(0,0,0,0.3);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            font-family: 'Chivo Mono', monospace; /* Chunky, technical font */
+        }
+
+        .channel-guide h2 {
+            font-size: 1.8rem;
+            color: var(--color-navy);
+            text-shadow: 2px 2px 0 var(--color-lemon-yellow);
+            margin-top: 0;
+        }
+
+        .channel-button {
+            cursor: pointer;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s ease-in-out;
+            border: 3px solid var(--color-bubblegum-pink);
+            background-color: var(--color-peach-orange);
+            color: var(--color-deep-purple);
+            text-transform: uppercase;
+        }
+
+        .channel-button:hover {
+            transform: scale(1.05);
+            background-color: var(--color-lemon-yellow);
+        }
+
+        .channel-button.active {
+            box-shadow: 0 0 15px 5px var(--color-screen-glow); /* Glowing highlight */
+            border-color: var(--color-navy);
+            background-color: var(--color-bubblegum-pink);
+            color: white;
+            text-shadow: 1px 1px 0 var(--color-deep-purple);
+        }
+
+        /*
+         * 4. RETRO TV DISPLAY (Centerpiece)
+         */
+        .tv-set {
+            width: 700px;
+            height: 550px;
+            background-color: var(--color-tv-casing);
+            border-radius: 30px;
+            padding: 20px;
+            box-shadow: 10px 10px 30px rgba(0,0,0,0.5), inset 0 0 50px rgba(255, 255, 255, 0.1);
+            position: relative;
+            border: 15px solid #222; /* Bulky edge */
+        }
+
+        /* TV Controls (Dials and Buttons) */
+        .tv-controls {
+            position: absolute;
+            right: 20px;
+            bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .tv-dial {
+            width: 30px;
+            height: 30px;
+            background: silver;
+            border: 2px solid #333;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: inset 0 0 5px #000;
+        }
+
+        .tv-power-light {
+            width: 8px;
+            height: 8px;
+            background: #444;
+            border-radius: 50%;
+            position: absolute;
+            left: 20px;
+            bottom: 20px;
+            transition: background 0.5s;
+        }
+
+        .tv-power-light.on {
+            background: red;
+            box-shadow: 0 0 5px red;
+        }
+
+        /* TV Screen Area */
+        .tv-screen-container {
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Curved Glass & Reflection Effect */
+        .tv-screen-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+            /* Curved Effect */
+            transform: perspective(500px) rotateY(0deg) scale(1.05); 
+            background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.1), rgba(0, 0, 0, 0.5) 70%);
+            /* Reflection Lines */
+            box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.8), 
+                        inset 0 0 5px 5px rgba(170, 255, 170, 0.1); /* Soft glow */
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        .tv-content {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transition: opacity 0.3s;
+            z-index: 10;
+        }
+
+        /* Static/Flicker Overlay */
+        .tv-static-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAYAAAAGCAMAAADzE1JrAAAAGFBMVEX///9aWlpGRkZOTk5fX19ERERCQkIsLCy5qO8RAAAAEklEQVQIHWNgYGBgYFdiYpAAAEcQAAGB+c+VAAAAAElFTkSuQmCC") repeat;
+            opacity: 0;
+            z-index: 100;
+            pointer-events: none;
+            transition: opacity 0.05s;
+        }
+        
+        .tv-content.flicker .tv-static-overlay {
+            opacity: 0.8; /* Simulate static */
+            animation: static-flicker 0.1s steps(1) infinite;
+        }
+
+        @keyframes static-flicker {
+            0% { background-position: 0 0; }
+            50% { background-position: 3px 3px; }
+            100% { background-position: 0 0; }
+        }
+
+        /* Video Player Styling (Minimalist Retro Look) */
+        #video-player {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none; /* Hide until a channel is selected */
+            filter: brightness(1.1) contrast(1.1); /* CRT-like filter */
+        }
+    </style>
+</head>
+<body>
+    <div class="dust-overlay"></div>
+    <div class="scene">
+        
+        <div class="channel-guide">
+            <h2>Channel Guide</h2>
+            <div id="animated-channel" class="channel-button active" data-category="animated">
+                <span class="icon">💬</span> Animated
+            </div>
+            <div id="sitcoms-channel" class="channel-button" data-category="sitcoms">
+                <span class="icon">🎬</span> Sitcoms
+            </div>
+            <p style="font-size: 0.7rem; font-family: sans-serif; opacity: 0.7; margin-top: 15px;">
+                TUNE IN: Click a channel to flip!
+            </p>
+        </div>
+
+        <div class="tv-set">
+            <div class="tv-screen-container">
+                <div class="tv-content" id="tv-content">
+                    <div class="tv-static-overlay"></div>
+                    <video id="video-player" controls preload="auto" poster="[PLACEHOLDER_POSTER_IMAGE_URL]">
+                        <source src="[PLACEHOLDER_ANIMATED_VIDEO_URL]" type="video/mp4" data-category="animated">
+                        <source src="[PLACEHOLDER_SITCOMS_VIDEO_URL]" type="video/mp4" data-category="sitcoms">
+                        Your browser does not support the video tag.
+                    </video>
+                    
+                    <div id="welcome-screen" style="display: flex; justify-content: center; align-items: center; height: 100%; background: var(--color-navy); color: var(--color-screen-glow); font-size: 3rem; text-align: center; padding: 20px;">
+                        <p style="text-shadow: 0 0 5px var(--color-screen-glow);">
+                            SUMMER TV<br>
+                            <span style="font-size: 1.5rem; display: block; margin-top: 10px; font-family: sans-serif;">PRESS CHANNEL</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="tv-controls">
+                <div class="tv-dial"></div>
+                <div class="tv-dial"></div>
+            </div>
+            <div class="tv-power-light on" id="power-light"></div>
+        </div>
+    </div>
+
+    <script>
+        const tvContent = document.getElementById('tv-content');
+        const videoPlayer = document.getElementById('video-player');
+        const powerLight = document.getElementById('power-light');
+        const welcomeScreen = document.getElementById('welcome-screen');
+        const channelButtons = document.querySelectorAll('.channel-button');
+        
+        // Initial state: hide video, show welcome screen
+        videoPlayer.style.display = 'none';
+        welcomeScreen.style.display = 'flex';
+
+        function changeChannel(category) {
+            // 1. Start Flicker/Static Effect
+            tvContent.classList.add('flicker');
+            videoPlayer.pause();
+
+            setTimeout(() => {
+                // 2. Select Video Source for the new channel
+                const sources = videoPlayer.querySelectorAll('source');
+                let newVideoSrc = null;
+
+                sources.forEach(source => {
+                    if (source.getAttribute('data-category') === category) {
+                        newVideoSrc = source.src;
+                    }
+                });
+
+                if (newVideoSrc) {
+                    // Update video player
+                    videoPlayer.src = newVideoSrc;
+                    videoPlayer.load();
+                    
+                    // Hide welcome screen and show video player
+                    welcomeScreen.style.display = 'none';
+                    videoPlayer.style.display = 'block';
+
+                    // 3. Play video and stop flicker after a brief moment
+                    videoPlayer.play().catch(error => {
+                        console.error("Video playback prevented. User interaction required.", error);
+                    });
+                    
+                    // Stop flicker effect after 500ms
+                    setTimeout(() => {
+                        tvContent.classList.remove('flicker');
+                    }, 500); 
+                } else {
+                    console.error("No video source found for category:", category);
+                }
+
+                // 4. Update Button State (Highlight/Light Up)
+                channelButtons.forEach(btn => {
+                    btn.classList.remove('active');
+                    if (btn.getAttribute('data-category') === category) {
+                        btn.classList.add('active');
+                    }
+                });
+
+            }, 300); // Flicker duration
+        }
+
+        // Attach event listeners to channel buttons
+        channelButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const category = button.getAttribute('data-category');
+                changeChannel(category);
+            });
+        });
+
+        // Initial load for the 'Animated' channel
+        document.addEventListener('DOMContentLoaded', () => {
+            // Placeholder: If you want to auto-select the first channel uncomment below
+            // changeChannel('animated');
+        });
+
+    </script>
+</body>
+</html>
